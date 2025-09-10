@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Évolution des technologies 3D sur le Web</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        
+        .slide {
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            border-radius: 8px;
+            padding: 1rem;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: #4f46e5;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+        
+        .container {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+        
+        .container::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            right: -17px;
+            background-color: white;
+            border: 4px solid #4f46e5;
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .left {
+            left: 0;
+        }
+        
+        .right {
+            left: 50%;
+        }
+        
+        .left::before {
+            content: " ";
+            height: 0;
+            position: absolute;
+            top: 22px;
+            width: 0;
+            z-index: 1;
+            right: 30px;
+            border: medium solid white;
+            border-width: 10px 0 10px 10px;
+            border-color: transparent transparent transparent white;
+        }
+        
+        .right::before {
+            content: " ";
+            height: 0;
+            position: absolute;
+            top: 22px;
+            width: 0;
+            z-index: 1;
+            left: 30px;
+            border: medium solid white;
+            border-width: 10px 10px 10px 0;
+            border-color: transparent white transparent transparent;
+        }
+        
+        .right::after {
+            left: -16px;
+        }
+        
+        .content {
+            padding: 20px 30px;
+            background-color: white;
+            position: relative;
+            border-radius: 6px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        
+        .tech-card {
+            transition: all 0.3s ease;
+        }
+        
+        .tech-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .comparison-table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        
+        .comparison-table th, .comparison-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        .comparison-table th {
+            background-color: #4f46e5;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Slide 1: Titre -->
+    <div class="slide flex flex-col items-center justify-center text-center">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-5xl font-bold text-indigo-700 mb-6">L'évolution des technologies 3D sur le Web</h1>
+            <h2 class="text-3xl text-gray-700 mb-8">De 3DML aux frameworks modernes</h2>
+            <div class="flex justify-center space-x-4">
+                <span class="px-4 py-2 bg-indigo-100 text-indigo-800 rounded-full">3DML</span>
+                <span class="px-4 py-2 bg-indigo-100 text-indigo-800 rounded-full">A-Frame</span>
+                <span class="px-4 py-2 bg-indigo-100 text-indigo-800 rounded-full">Three.js</span>
+                <span class="px-4 py-2 bg-indigo-100 text-indigo-800 rounded-full">Babylon.js</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 2: Introduction -->
+    <div class="slide">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-indigo-700 mb-8">Introduction</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <p class="text-lg text-gray-700 mb-6">
+                        L'histoire de la 3D sur le Web est marquée par des technologies pionnières qui ont ouvert la voie aux expériences immersives que nous connaissons aujourd'hui.
+                    </p>
+                    <p class="text-lg text-gray-700 mb-6">
+                        Parmi ces technologies, <span class="font-bold text-indigo-600">3DML (3D Markup Language)</span> occupe une place particulière comme l'un des premiers langages dédiés à la création de mondes 3D directement dans le navigateur.
+                    </p>
+                    <div class="bg-indigo-50 p-6 rounded-lg border-l-4 border-indigo-500">
+                        <p class="text-indigo-800">
+                            <i class="fas fa-lightbulb text-indigo-500 mr-2"></i>
+                            <strong>Saviez-vous ?</strong> 3DML a été développé en 1998 par Flatland Online, bien avant que les navigateurs ne supportent nativement la 3D.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center justify-center">
+                    <img src="https://via.placeholder.com/500x300?text=Evolution+Web+3D" alt="Évolution du Web 3D" class="rounded-lg shadow-xl">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Qu'est-ce que 3DML ? -->
+    <div class="slide">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-indigo-700 mb-8">Qu'est-ce que 3DML ?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4">Définition</h3>
+                        <p class="text-gray-700">
+                            3DML (3D Markup Language) était un langage de balisage XML-like conçu pour créer des mondes virtuels 3D navigables dans un navigateur web.
+                        </p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4">Caractéristiques</h3>
+                        <ul class="list-disc pl-6 text-gray-700 space-y-2">
+                            <li>Syntaxe similaire à HTML</li>
+                            <li>Description déclarative des scènes 3D</li>
+                            <li>Optimisé pour le web avec des fichiers légers</li>
+                            <li>Support des textures, animations et interactions</li>
+                            <li>Nécessitait le plugin Flatland Rover</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <div class="bg-white p-6 rounded-lg shadow-md h-full">
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4">Exemple de code 3DML</h3>
+                        <div class="code-block">
+                            <pre><code>&lt;world name="monde3d"&gt;
+    &lt;block name="sol" position="0,0,0" size="10,1,10" texture="grass.jpg"/&gt;
+    &lt;block name="mur1" position="0,0,5" size="10,5,1" texture="brick.jpg"/&gt;
+    &lt;object name="arbre" position="3,0,3" model="tree.3dml"/&gt;
+    &lt;spotlight name="lumière" position="5,10,5" target="0,0,0"/&gt;
+&lt;/world&gt;</code></pre>
+                        </div>
+                        <p class="text-gray-600 mt-4 text-sm">
+                            Cet exemple montre comment une simple scène 3D pouvait être décrite avec 3DML, avec des éléments comme des blocs, des objets et des lumières.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: Flatland Rover -->
+    <div class="slide">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-indigo-700 mb-8">Flatland Rover - Le navigateur 3D</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4">Qu'était Flatland Rover ?</h3>
+                        <p class="text-gray-700 mb-4">
+                            Flatland Rover était un navigateur 3D spécialisé qui permettait d'afficher des mondes créés en 3DML. Il fonctionnait comme un plugin pour les navigateurs web traditionnels.
+                        </p>
+                        <p class="text-gray-700">
+                            Contrairement aux solutions modernes qui utilisent WebGL, Flatland Rover avait son propre moteur de rendu 3D.
+                        </p>
+                    </div>
+                    <div class="bg-indigo-50 p-6 rounded-lg">
+                        <h4 class="font-semibold text-indigo-800 mb-2">Fonctionnalités clés :</h4>
+                        <ul class="list-disc pl-6 text-indigo-700 space-y-1">
+                            <li>Navigation intuitive dans les mondes 3D</li>
+                            <li>Support des interactions utilisateur</li>
+                            <li>Affichage en temps réel</li>
+                            <li>Optimisation pour les connexions lentes</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="flex flex-col items-center justify-center">
+                    <img src="https://via.placeholder.com/400x300?text=Flatland+Rover" alt="Flatland Rover" class="rounded-lg shadow-xl mb-6">
+                    <a href="http://original.flatland.com/" target="_blank" class="px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors">
+                        <i class="fas fa-external-link-alt mr-2"></i> Visiter le site original
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Chronologie des technologies 3D web -->
+    <div class="slide">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-indigo-700 mb-8">Chronologie des technologies 3D web</h2>
+            <div class="timeline">
+                <div class="container left">
+                    <div class="content">
+                        <h3 class="font-bold text-lg">1998</h3>
+                        <p>Création de 3DML et Flatland Rover</p>
+                    </div>
+                </div>
+                <div class="container right">
+                    <div class="content">
+                        <h3 class="font-bold text-lg">2000</h3>
+                        <p>VRML (Virtual Reality Modeling Language)</p>
+                    </div>
+                </div>
+                <div class="container left">
+                    <div class="content">
+                        <h3 class="font-bold text-lg">2006</h3>
+                        <p>Adobe Flash 3D (via Papervision3D)</p>
+                    </div>
+                </div>
+                <div class="container right">
+                    <div class="content">
+                        <h3 class="font-bold text-lg">2011</h3>
+                        <p>WebGL standardisé - révolution du 3D sans plugin</p>
+                    </div>
+                </div>
+                <div class="container left">
+                    <div class="content">
+                        <h3 class="font-bold text-lg">2015</h3>
+                        <p>Three.js devient populaire</p>
+                    </div>
+                </div>
+                <div class="container right">
+                    <div class="content">
+                        <h3 class="font-bold text-lg">2016</h3>
+                        <p>Sortie d'A-Frame par Mozilla</p>
+                    </div>
+                </div>
+                <div class="container left">
+                    <div class="content">
+                        <h3 class="font-bold text-lg">2020s</h3>
+                        <p>WebGPU et WebXR émergent</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Les frameworks modernes -->
+    <div class="slide">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-indigo-700 mb-8">Les frameworks modernes de 3D web</h2>
+            <p class="text-xl text-gray-700 mb-8">Aujourd'hui, plusieurs frameworks puissants permettent de créer des expériences 3D directement dans le navigateur sans nécessiter de plugins.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Three.js Card -->
+                <div class="tech-card bg-white rounded-lg overflow-hidden shadow-md">
+                    <div class="bg-gray-800 p-4">
+                        <h3 class="text-xl font-bold text-white">Three.js</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-700 mb-4">Bibliothèque JavaScript bas niveau pour créer des graphiques 3D avec WebGL.</p>
+                        <div class="flex items-center text-sm text-gray-600 mb-4">
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <span class="ml-2">+80k stars GitHub</span>
+                        </div>
+                        <a href="https://threejs.org/" target="_blank" class="text-indigo-600 hover:text-indigo-800 font-medium">Visiter le site →</a>
+                    </div>
+                </div>
+                
+                <!-- A-Frame Card -->
+                <div class="tech-card bg-white rounded-lg overflow-hidden shadow-md">
+                    <div class="bg-gray-800 p-4">
+                        <h3 class="text-xl font-bold text-white">A-Frame</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-700 mb-4">Framework web VR basé sur Three.js avec une syntaxe HTML simplifiée, héritier spirituel de 3DML.</p>
+                        <div class="flex items-center text-sm text-gray-600 mb-4">
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <i class="fas fa-star-half-alt text-yellow-400 mr-1"></i>
+                            <span class="ml-2">+15k stars GitHub</span>
+                        </div>
+                        <a href="https://aframe.io/" target="_blank" class="text-indigo-600 hover:text-indigo-800 font-medium">Visiter le site →</a>
+                    </div>
+                </div>
+                
+                <!-- Babylon.js Card -->
+                <div class="tech-card bg-white rounded-lg overflow-hidden shadow-md">
+                    <div class="bg-gray-800 p-4">
+                        <h3 class="text-xl font-bold text-white">Babylon.js</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-700 mb-4">Moteur 3D complet avec outils avancés pour jeux et applications complexes.</p>
+                        <div class="flex items-center text-sm text-gray-600 mb-4">
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <span class="ml-2">+19k stars GitHub</span>
+                        </div>
+                        <a href="https://www.babylonjs.com/" target="_blank" class="text-indigo-600 hover:text-indigo-800 font-medium">Visiter le site →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: Comparaison 3DML vs Modernes -->
+    <div class="slide">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-indigo-700 mb-8">Comparaison : 3DML vs Frameworks modernes</h2>
+            
+            <div class="overflow-x-auto">
+                <table class="comparison-table">
+                    <tr>
+                        <th>Caractéristique</th>
+                        <th>3DML (2000)</th>
+                        <th>Frameworks modernes</th>
+                    </tr>
+                    <tr>
+                        <td>Syntaxe</td>
+                        <td>XML/HTML-like</td>
+                        <td>JavaScript (Three.js, Babylon.js) ou HTML-like (A-Frame)</td>
+                    </tr>
+                    <tr>
+                        <td>Rendu</td>
+                        <td>Plugin propriétaire (Flatland Rover)</td>
+                        <td>WebGL/WebGPU natif dans le navigateur</td>
+                    </tr>
+                    <tr>
+                        <td>Performance</td>
+                        <td>Limitée par la technologie de l'époque</td>
+                        <td>Haute performance, matériel accéléré</td>
+                    </tr>
+                    <tr>
+                        <td>Compatibilité</td>
+                        <td>Nécessitait l'installation d'un plugin</td>
+                        <td>Fonctionne sur tous les navigateurs modernes</td>
+                    </tr>
+                    <tr>
+                        <td>Communauté</td>
+                        <td>Petite communauté, projet fermé</td>
+                        <td>Grandes communautés open-source</td>
+                    </tr>
+                    <tr>
+                        <td>Fonctionnalités</td>
+                        <td>Basiques : formes, textures, lumières</td>
+                        <td>Avancées : shaders, physique, VR/AR, etc.</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Exemple A-Frame</h3>
+                    <div class="code-block">
+                        <pre><code>&lt;a-scene&gt;
+    &lt;a-box position="-1 0.5 -3" rotation="0 45 0" color="#4CC3D9"&gt;&lt;/a-box&gt;
+    &lt;a-sphere position="0 1.25 -5" radius="1.25" color="#EF2D5E"&gt;&lt;/a-sphere&gt;
+    &lt;a-cylinder position="1 0.75 -3" radius="0.5" height="1.5" color="#FFC65D"&gt;&lt;/a-cylinder&gt;
+    &lt;a-plane position="0 0 -4" rotation="-90 0 0" width="4" height="4" color="#7BC8A4"&gt;&lt;/a-plane&gt;
+    &lt;a-sky color="#ECECEC"&gt;&lt;/a-sky&gt;
+&lt;/a-scene&gt;</code></pre>
+                    </div>
+                    <p class="text-gray-600 mt-2 text-sm">Notez la similarité conceptuelle avec 3DML, mais avec une implémentation moderne.</p>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Exemple Three.js</h3>
+                    <div class="code-block">
+                        <pre><code>// Création d'une scène
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer();
+
+// Création d'un cube
+const geometry = new THREE.BoxGeometry();
+const material = new THREE.MeshBasicMaterial({color: 0x00ff00});
+const cube = new THREE.Mesh(geometry, material);
+scene.add(cube);
+
+// Animation
+function animate() {
+    requestAnimationFrame(animate);
+    cube.rotation.x += 0.01;
+    cube.rotation.y += 0.01;
+    renderer.render(scene, camera);
+}
+animate();</code></pre>
+                    </div>
+                    <p class="text-gray-600 mt-2 text-sm">Approche plus programmatique que déclarative.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8: Impact et héritage -->
+    <div class="slide">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-indigo-700 mb-8">Impact et héritage de 3DML</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4">Contributions importantes</h3>
+                        <ul class="list-disc pl-6 text-gray-700 space-y-2">
+                            <li><strong>Pionnier du 3D web</strong> : A démontré que le web pouvait être un support pour des mondes 3D</li>
+                            <li><strong>Approche déclarative</strong> : A inspiré des frameworks comme A-Frame</li>
+                            <li><strong>Optimisation réseau</strong> : Solutions pour des mondes 3D sur connexions lentes</li>
+                            <li><strong>Navigation intuitive</strong> : Modèles de navigation qui influencent encore les interfaces 3D</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <div class="bg-indigo-50 p-6 rounded-lg border-l-4 border-indigo-500">
+                        <h3 class="text-2xl font-semibold text-indigo-800 mb-4">Leçons apprises</h3>
+                        <ul class="list-disc pl-6 text-indigo-700 space-y-2">
+                            <li>Les plugins propriétaires étaient une impasse pour le web ouvert</li>
+                            <li>La standardisation (WebGL) était nécessaire pour une adoption large</li>
+                            <li>L'approche déclarative (comme 3DML) reste valable pour certains cas d'usage</li>
+                            <li>La performance et l'accessibilité sont cruciales pour l'adoption</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 bg-white p-6 rounded-lg shadow-md">
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">État actuel du 3D web</h3>
+                <p class="text-gray-700 mb-4">
+                    Aujourd'hui, le 3D sur le web repose sur des standards ouverts comme WebGL et bientôt WebGPU, avec des frameworks matures comme Three.js, Babylon.js et A-Frame.
+                </p>
+                <p class="text-gray-700">
+                    Les technologies comme WebXR permettent même des expériences de réalité virtuelle et augmentée directement dans le navigateur, réalisant enfin la vision que des pionniers comme 3DML avaient imaginée il y a plus de 20 ans.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 9: Conclusion -->
+    <div class="slide flex flex-col items-center justify-center text-center">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-5xl font-bold text-indigo-700 mb-8">Conclusion</h2>
+            
+            <div class="bg-white p-8 rounded-lg shadow-xl mb-8">
+                <p class="text-xl text-gray-700 mb-6">
+                    3DML a été une technologie pionnière qui a ouvert la voie au 3D sur le web, avec une approche innovante mais limitée par la nécessité d'un plugin propriétaire.
+                </p>
+                <p class="text-xl text-gray-700 mb-6">
+                    Les frameworks modernes comme Three.js, Babylon.js et A-Frame réalisent aujourd'hui cette vision avec des standards ouverts, des performances accrues et une adoption massive.
+                </p>
+                <p class="text-xl text-gray-700">
+                    L'histoire de 3DML nous rappelle l'importance des standards ouverts et de l'évolution constante des technologies web.
+                </p>
+            </div>
+            
+            <div class="flex justify-center space-x-4">
+                <span class="px-4 py-2 bg-indigo-100 text-indigo-800 rounded-full">3DML</span>
+                <span class="px-4 py-2 bg-indigo-100 text-indigo-800 rounded-full">Flatland Rover</span>
+                <span class="px-4 py-2 bg-indigo-100 text-indigo-800 rounded-full">WebGL</span>
+                <span class="px-4 py-2 bg-indigo-100 text-indigo-800 rounded-full">Three.js</span>
+                <span class="px-4 py-2 bg-indigo-100 text-indigo-800 rounded-full">A-Frame</span>
+                <span class="px-4 py-2 bg-indigo-100 text-indigo-800 rounded-full">Babylon.js</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple script pour ajouter des animations lors du défilement
+        document.addEventListener('DOMContentLoaded', function() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            // Appliquer l'animation à tous les éléments avec la classe 'slide'
+            document.querySelectorAll('.slide').forEach(slide => {
+                slide.style.opacity = 0;
+                slide.style.transform = 'translateY(20px)';
+                slide.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(slide);
+            });
+        });
+    </script>
+</body>
+</html>

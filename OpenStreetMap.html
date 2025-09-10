@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Localisation des Villes de Côte d'Ivoire</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        #map {
+            height: 400px;
+            width: 100%;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .leaflet-popup-content-wrapper {
+            border-radius: 0.5rem;
+        }
+        .custom-select {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 0.5rem center;
+            background-repeat: no-repeat;
+            background-size: 1.5em 1.5em;
+            padding-right: 2.5rem;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <div class="max-w-4xl mx-auto">
+            <!-- Header -->
+            <header class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-indigo-800 mb-2">
+                    <i class="fas fa-map-marked-alt mr-2"></i> Localisation des Villes de Côte d'Ivoire
+                </h1>
+                <p class="text-gray-600">Sélectionnez une ville pour voir sa position sur la carte</p>
+            </header>
+
+            <!-- Main Content -->
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                <!-- Form Section -->
+                <div class="p-6 border-b border-gray-200">
+                    <form id="cityForm" class="space-y-4">
+                        <div>
+                            <label for="citySelect" class="block text-sm font-medium text-gray-700 mb-1">
+                                <i class="fas fa-city mr-1"></i> Sélectionnez une ville
+                            </label>
+                            <select id="citySelect" class="custom-select mt-1 block w-full pl-3 pr-10 py-2 text-base border border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
+                                <option value="" selected disabled>-- Choisissez une ville --</option>
+                                
+                                <!-- District d'Abidjan -->
+                                <optgroup label="District d'Abidjan">
+                                    <option value="Abobo,5.43081,-4.06229">Abobo</option>
+                                    <option value="Adjamé,5.36883,-4.01966">Adjamé</option>
+                                    <option value="Attécoubé,5.36546,-4.05270">Attécoubé</option>
+                                    <option value="Cocody,5.38215,-3.96512">Cocody</option>
+                                    <option value="Koumassi,5.29799,-3.93604">Koumassi</option>
+                                    <option value="Marcory,5.29443,-3.97855">Marcory</option>
+                                    <option value="Plateau,5.327982,-4.024393">Plateau</option>
+                                    <option value="Port-Bouët,5.26734,-3.92144">Port-Bouët</option>
+                                    <option value="Treichville,5.29369,-4.01263">Treichville</option>
+                                    <option value="Yopougon,5.3177,-4.0769">Yopougon</option>
+                                    <option value="Bingerville,5.3482,-3.8258">Bingerville</option>
+                                    <option value="Songon,5.3352,-4.2028">Songon</option>
+                                </optgroup>
+                                
+                                <!-- District des Lagunes -->
+                                <optgroup label="District des Lagunes">
+                                    <option value="Dabou,5.3238,-4.3722">Dabou</option>
+                                    <option value="Jacqueville,5.20763,-4.41951">Jacqueville</option>
+                                    <option value="Grand-Bassam,5.2544,-4.2469">Grand-Bassam</option>
+                                    <option value="Bonoua,5.27361,-3.59674">Bonoua</option>
+                                    <option value="Tiassalé,5.89565,-4.82506">Tiassalé</option>
+                                    <option value="Adiaké,5.2363,-3.2961">Adiaké</option>
+                                    <option value="Aboisso,5.7137,-3.0930">Aboisso</option>
+                                    <option value="Alépé,5.49664,-3.66381">Alépé</option>
+                                </optgroup>
+                                
+                                <!-- District de Yamoussoukro -->
+                                <optgroup label="District de Yamoussoukro">
+                                    <option value="Yamoussoukro,6.8200,-5.2776">Yamoussoukro</option>
+                                </optgroup>
+                                
+                                <!-- District des Montagnes -->
+                                <optgroup label="District des Montagnes">
+                                    <option value="Man,7.4103,-7.5504">Man</option>
+                                    <option value="Danané,7.2634,-8.1543">Danané</option>
+                                    <option value="Guiglo,6.4301,-7.5481">Guiglo</option>
+                                    <option value="Toulepleu,6.58090,-8.41502">Toulepleu</option>
+                                    <option value="Bangolo,7.01191,-7.48676">Bangolo</option>
+                                    <option value="Duékoué,7.05839,-7.52246">Duékoué</option>
+                                </optgroup>
+                                
+                                <!-- District du Sassandra-Marahoué -->
+                                <optgroup label="District du Sassandra-Marahoué">
+                                    <option value="Daloa,6.8870,-6.4530">Daloa</option>
+                                    <option value="Lakota,5.8511,-5.6828">Lakota</option>
+                                    <option value="Bouaflé,6.9802,-5.7458">Bouaflé</option>
+                                    <option value="Zuenoula,7.42802,-6.05003">Zuénoula</option>
+                                </optgroup>
+                                
+                                <!-- District de la Vallée du Bandama -->
+                                <optgroup label="District de la Vallée du Bandama">
+                                    <option value="Bouaké,7.6891,-5.0284">Bouaké</option>
+                                    <option value="Béoumi,7.67454,-5.58273">Béoumi</option>
+                                    <option value="Sakassou,7.45348,-5.29235">Sakassou</option>
+                                    <option value="Katiola,8.0903,-5.1660">Katiola</option>
+                                    <option value="Dabakala,8.36324,-4.42849">Dabakala</option>
+                                </optgroup>
+                                
+                                <!-- District de la Comoé -->
+                                <optgroup label="District de la Comoé">
+                                    <option value="Abengourou,6.7269,-3.4968">Abengourou</option>
+                                    <option value="Agnibilékrou,7.0649,-3.3624">Agnibilékrou</option>
+                                    <option value="Tanda,7.80367,-3.16725">Tanda</option>
+                                    <option value="Bondoukou,8.0745,-2.8017">Bondoukou</option>
+                                    <option value="Bouna,9.26872,-2.99898">Bouna</option>
+                                </optgroup>
+                                
+                                <!-- District du Woroba -->
+                                <optgroup label="District du Woroba">
+                                    <option value="Séguéla,7.96141,-6.67024">Séguéla</option>
+                                    <option value="Mankono,8.0461,-6.0510">Mankono</option>
+                                    <option value="Touba,8.28410,-7.68181">Touba</option>
+                                </optgroup>
+                                
+                                <!-- District des Savanes -->
+                                <optgroup label="District des Savanes">
+                                    <option value="Korhogo,9.4581,-5.6316">Korhogo</option>
+                                    <option value="Kong,9.14868,-4.61065">Kong</option>
+                                    <option value="Ferkessédougou,9.5936,-5.1982">Ferkessédougou</option>
+                                    <option value="Boundiali,9.52323,-6.48202">Boundiali</option>
+                                    <option value="Tengréla,10.4749,-6.4189">Tengréla</option>
+                                    <option value="Sinématiali,9.58408,-5.38403">Sinématiali</option>
+                                    <option value="Odiénné,9.50443,-7.56194">Odiénné</option>
+                                    <option value="Minignan,9.99648,-7.83669">Minignan</option>
+                                </optgroup>
+                                
+                                <!-- District du Gôh-Djiboua -->
+                                <optgroup label="District du Gôh-Djiboua">
+                                    <option value="Gagnoa,6.1335,-5.9511">Gagnoa</option>
+                                    <option value="Oumé,6.3818,-5.4180">Oumé</option>
+                                    <option value="Zouan-Hounien,6.91983,-8.20892">Zouan-Hounien</option>
+                                </optgroup>
+                                
+                                <!-- District du Lacs -->
+                                <optgroup label="District du Lacs">
+                                    <option value="Tiapoum,5.2578,-2.9114">Tiapoum</option>
+                                    <option value="Agboville,5.9308,-4.2131">Agboville</option>
+                                    <option value="Alépé,5.49661,-3.66389">Alépé</option>
+                                </optgroup>
+                                
+                                <!-- District du Bas-Sassandra -->
+                                <optgroup label="District du Bas-Sassandra">
+                                    <option value="San-Pédro,4.7590,-6.6464">San-Pédro</option>
+                                    <option value="Sassandra,5.3306,-6.3214">Sassandra</option>
+                                    <option value="Tabou,4.41628,-7.35592">Tabou</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Map Section -->
+                <div class="p-6">
+                    <div id="map" class="mb-4"></div>
+                    <div id="cityInfo" class="hidden bg-indigo-50 p-4 rounded-lg">
+                        <h3 class="font-semibold text-indigo-800 mb-2">
+                            <i class="fas fa-info-circle mr-1"></i> Informations sur la ville
+                        </h3>
+                        <p id="cityName" class="font-medium"></p>
+                        <p id="cityCoords" class="text-sm text-gray-600"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="mt-8 text-center text-gray-500 text-sm">
+                <p>© 2023 Localisation des Villes de Côte d'Ivoire </p>
+            </footer>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize map with Côte d'Ivoire view
+            const map = L.map('map').setView([7.5399, -5.5471], 7);
+            
+            // Add OpenStreetMap tiles
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(map);
+            
+            let marker = null;
+            const cityInfo = document.getElementById('cityInfo');
+            const cityName = document.getElementById('cityName');
+            const cityCoords = document.getElementById('cityCoords');
+            
+            // Handle city selection
+            document.getElementById('citySelect').addEventListener('change', function(e) {
+                const selectedOption = e.target.options[e.target.selectedIndex];
+                
+                if (selectedOption.value) {
+                    const [name, lat, lng] = selectedOption.value.split(',');
+                    
+                    // Remove previous marker if exists
+                    if (marker) {
+                        map.removeLayer(marker);
+                    }
+                    
+                    // Add new marker
+                    marker = L.marker([lat, lng]).addTo(map)
+                        .bindPopup(`<b>${name}</b><br>Latitude: ${lat}<br>Longitude: ${lng}`)
+                        .openPopup();
+                    
+                    // Center map on selected city
+                    map.setView([lat, lng], 12);
+                    
+                    // Update city info
+                    cityName.textContent = name;
+                    cityCoords.textContent = `Latitude: ${lat}, Longitude: ${lng}`;
+                    cityInfo.classList.remove('hidden');
+                } else {
+                    cityInfo.classList.add('hidden');
+                }
+            });
+            
+            // Add a nice effect when selecting a city
+            document.getElementById('citySelect').addEventListener('focus', function() {
+                this.classList.add('ring-2', 'ring-indigo-500');
+            });
+            
+            document.getElementById('citySelect').addEventListener('blur', function() {
+                this.classList.remove('ring-2', 'ring-indigo-500');
+            });
+        });
+    </script>
+</body>
+</html>

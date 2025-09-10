@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veille Technologique - Java & Oracle</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .slide {
+            display: none;
+        }
+        .slide.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .progress-bar {
+            height: 5px;
+            background-color: #3b82f6;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <!-- Header -->
+        <header class="bg-white rounded-lg shadow-md p-6 mb-8">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="mb-4 md:mb-0">
+                    <h1 class="text-3xl font-bold text-blue-600">Veille Technologique</h1>
+                    <h2 class="text-2xl text-gray-700">Java & Oracle - 2023</h2>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="bg-blue-100 p-3 rounded-full">
+                        <i class="fas fa-code text-blue-600 text-2xl"></i>
+                    </div>
+                    <div class="bg-orange-100 p-3 rounded-full">
+                        <i class="fas fa-database text-orange-600 text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Presentation Slides -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden mb-8">
+            <!-- Progress Bar -->
+            <div class="progress-bar" id="progressBar"></div>
+            
+            <!-- Slides Container -->
+            <div class="p-6 md:p-8 relative min-h-[400px]">
+                <!-- Slide 1 - Introduction -->
+                <div class="slide active" id="slide1">
+                    <h2 class="text-2xl font-bold text-blue-600 mb-4">Introduction</h2>
+                    <div class="flex flex-col md:flex-row gap-6">
+                        <div class="md:w-1/2">
+                            <div class="bg-blue-50 p-4 rounded-lg mb-4">
+                                <h3 class="text-lg font-semibold text-blue-700 mb-2">Java en 2023</h3>
+                                <p class="text-gray-700">Java continue de dominer le classement des langages les plus populaires (TIOBE, StackOverflow). Oracle a publié Java 20 en mars 2023 avec des améliorations significatives.</p>
+                            </div>
+                            <div class="bg-orange-50 p-4 rounded-lg">
+                                <h3 class="text-lg font-semibold text-orange-700 mb-2">Oracle Database</h3>
+                                <p class="text-gray-700">Oracle 23c (2023) introduit des fonctionnalités révolutionnaires comme JSON Relational Duality et les bases de données blockchain.</p>
+                            </div>
+                        </div>
+                        <div class="md:w-1/2">
+                            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Code" class="w-full h-auto rounded-lg object-cover">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2 - Java Features -->
+                <div class="slide" id="slide2">
+                    <h2 class="text-2xl font-bold text-blue-600 mb-4">Nouveautés Java</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-blue-50 p-5 rounded-lg">
+                            <div class="flex items-center mb-3">
+                                <div class="bg-blue-100 p-2 rounded-full mr-3">
+                                    <i class="fas fa-cubes text-blue-600"></i>
+                                </div>
+                                <h3 class="text-lg font-semibold">Virtual Threads (JEP 444)</h3>
+                            </div>
+                            <p class="text-gray-700">Finalisés dans Java 21 (septembre 2023), les Virtual Threads permettent une concurrence massive avec une empreinte mémoire réduite.</p>
+                        </div>
+                        <div class="bg-blue-50 p-5 rounded-lg">
+                            <div class="flex items-center mb-3">
+                                <div class="bg-blue-100 p-2 rounded-full mr-3">
+                                    <i class="fas fa-shield-alt text-blue-600"></i>
+                                </div>
+                                <h3 class="text-lg font-semibold">Pattern Matching (JEP 441)</h3>
+                            </div>
+                            <p class="text-gray-700">Amélioration de la syntaxe pour les switch expressions et les instanceof, rendant le code plus lisible et concis.</p>
+                        </div>
+                        <div class="bg-blue-50 p-5 rounded-lg">
+                            <div class="flex items-center mb-3">
+                                <div class="bg-blue-100 p-2 rounded-full mr-3">
+                                    <i class="fas fa-rocket text-blue-600"></i>
+                                </div>
+                                <h3 class="text-lg font-semibold">Vector API (JEP 448)</h3>
+                            </div>
+                            <p class="text-gray-700">API pour exprimer des calculs vectoriels qui se compilent en instructions SIMD optimales.</p>
+                        </div>
+                        <div class="bg-blue-50 p-5 rounded-lg">
+                            <div class="flex items-center mb-3">
+                                <div class="bg-blue-100 p-2 rounded-full mr-3">
+                                    <i class="fas fa-project-diagram text-blue-600"></i>
+                                </div>
+                                <h3 class="text-lg font-semibold">Structured Concurrency (JEP 453)</h3>
+                            </div>
+                            <p class="text-gray-700">Simplifie la gestion des tâches concurrentes en traitant plusieurs tâches liées comme une seule unité de travail.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3 - Oracle Innovations -->
+                <div class="slide" id="slide3">
+                    <h2 class="text-2xl font-bold text-orange-600 mb-4">Innovations Oracle Database</h2>
+                    <div class="mb-6">
+                        <div class="bg-orange-50 p-5 rounded-lg">
+                            <div class="flex items-center mb-3">
+                                <div class="bg-orange-100 p-2 rounded-full mr-3">
+                                    <i class="fas fa-arrows-alt-h text-orange-600"></i>
+                                </div>
+                                <h3 class="text-lg font-semibold">JSON Relational Duality</h3>
+                            </div>
+                            <p class="text-gray-700">Oracle 23c introduit un nouveau paradigme permettant de manipuler les mêmes données sous forme relationnelle ET document JSON sans duplication.</p>
+                            <div class="mt-4 bg-white p-3 rounded border border-orange-200">
+                                <code class="text-sm text-orange-800">
+                                    SELECT json{'id': e.employee_id, 'name': e.name, 'department': d.name}<br>
+                                    FROM employees e JOIN departments d ON e.dept_id = d.dept_id;
+                                </code>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-orange-50 p-5 rounded-lg">
+                            <div class="flex items-center mb-3">
+                                <div class="bg-orange-100 p-2 rounded-full mr-3">
+                                    <i class="fas fa-link text-orange-600"></i>
+                                </div>
+                                <h3 class="text-lg font-semibold">Blockchain Tables</h3>
+                            </div>
+                            <p class="text-gray-700">Tables immuables avec vérification cryptographique intégrée, idéales pour les applications financières et de traçabilité.</p>
+                        </div>
+                        <div class="bg-orange-50 p-5 rounded-lg">
+                            <div class="flex items-center mb-3">
+                                <div class="bg-orange-100 p-2 rounded-full mr-3">
+                                    <i class="fas fa-bolt text-orange-600"></i>
+                                </div>
+                                <h3 class="text-lg font-semibold">SQL Domains</h3>
+                            </div>
+                            <p class="text-gray-700">Nouvelle fonctionnalité permettant de définir des contraintes et règles métier réutilisables sur les types de données.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 4 - Java Ecosystem -->
+                <div class="slide" id="slide4">
+                    <h2 class="text-2xl font-bold text-blue-600 mb-4">Écosystème Java</h2>
+                    <div class="flex flex-col md:flex-row gap-6">
+                        <div class="md:w-1/2">
+                            <div class="bg-blue-50 p-5 rounded-lg mb-4">
+                                <h3 class="text-lg font-semibold mb-2">Frameworks Populaires</h3>
+                                <ul class="space-y-2">
+                                    <li class="flex items-center">
+                                        <span class="bg-blue-200 px-2 py-1 rounded-full text-xs mr-2">1</span>
+                                        <span class="font-medium">Spring Boot 3.0</span> - Support complet pour Java 17+
+                                    </li>
+                                    <li class="flex items-center">
+                                        <span class="bg-blue-200 px-2 py-1 rounded-full text-xs mr-2">2</span>
+                                        <span class="font-medium">Micronaut 4.0</span> - Compilation native améliorée
+                                    </li>
+                                    <li class="flex items-center">
+                                        <span class="bg-blue-200 px-2 py-1 rounded-full text-xs mr-2">3</span>
+                                        <span class="font-medium">Quarkus 3.0</span> - Meilleure intégration avec GraalVM
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="bg-blue-50 p-5 rounded-lg">
+                                <h3 class="text-lg font-semibold mb-2">Outils DevOps</h3>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-blue-100 px-3 py-1 rounded-full text-sm">Jenkins</span>
+                                    <span class="bg-blue-100 px-3 py-1 rounded-full text-sm">Gradle 8.0</span>
+                                    <span class="bg-blue-100 px-3 py-1 rounded-full text-sm">Jib</span>
+                                    <span class="bg-blue-100 px-3 py-1 rounded-full text-sm">Testcontainers</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="md:w-1/2">
+                            <div class="bg-blue-50 p-5 rounded-lg h-full">
+                                <h3 class="text-lg font-semibold mb-3">Tendances 2023</h3>
+                                <div class="space-y-4">
+                                    <div>
+                                        <h4 class="font-medium flex items-center">
+                                            <i class="fas fa-cloud text-blue-500 mr-2"></i> Cloud Native Java
+                                        </h4>
+                                        <p class="text-sm text-gray-600">Adoption croissante des architectures serverless et des microservices légers.</p>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-medium flex items-center">
+                                            <i class="fas fa-microchip text-blue-500 mr-2"></i> Compilation Native
+                                        </h4>
+                                        <p class="text-sm text-gray-600">GraalVM et les frameworks comme Quarkus rendent les applications Java plus performantes.</p>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-medium flex items-center">
+                                            <i class="fas fa-lock text-blue-500 mr-2"></i> Sécurité
+                                        </p>
+                                        <p class="text-sm text-gray-600">Focus sur la supply chain security avec SBOM (Software Bill of Materials).</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 5 - Oracle Cloud -->
+                <div class="slide" id="slide5">
+                    <h2 class="text-2xl font-bold text-orange-600 mb-4">Oracle Cloud Infrastructure (OCI)</h2>
+                    <div class="bg-orange-50 p-6 rounded-lg mb-6">
+                        <div class="flex flex-col md:flex-row items-center gap-6">
+                            <div class="md:w-1/3">
+                                <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="Cloud" class="w-full rounded-lg">
+                            </div>
+                            <div class="md:w-2/3">
+                                <h3 class="text-xl font-semibold mb-3">OCI pour les workloads Java</h3>
+                                <ul class="space-y-2 text-gray-700">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-orange-500 mt-1 mr-2"></i>
+                                        <span>Oracle GraalOS - Runtime optimisé pour GraalVM Native Image</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-orange-500 mt-1 mr-2"></i>
+                                        <span>OCI Functions - Support pour les fonctions Java serverless</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-orange-500 mt-1 mr-2"></i>
+                                        <span>Autonomous Database - Intégration transparente avec les apps Java</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-orange-500 mt-1 mr-2"></i>
+                                        <span>OCI Code Editor - Environnement de développement intégré</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white border border-orange-200 p-5 rounded-lg">
+                            <h3 class="text-lg font-semibold mb-2">Oracle Java SE Subscription</h3>
+                            <p class="text-gray-700 text-sm">Offre incluant les mises à jour de sécurité, GraalVM Enterprise et des outils de monitoring.</p>
+                            <div class="mt-3 text-orange-600 text-sm">
+                                <i class="fas fa-info-circle mr-1"></i> Disponible sur OCI Marketplace
+                            </div>
+                        </div>
+                        <div class="bg-white border border-orange-200 p-5 rounded-lg">
+                            <h3 class="text-lg font-semibold mb-2">Oracle Database Free</h3>
+                            <p class="text-gray-700 text-sm">Version gratuite d'Oracle Database 23c pour le développement, avec toutes les nouvelles fonctionnalités.</p>
+                            <div class="mt-3 text-orange-600 text-sm">
+                                <i class="fas fa-download mr-1"></i> Téléchargeable sur oracle.com
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 6 - Conclusion -->
+                <div class="slide" id="slide6">
+                    <div class="text-center py-8">
+                        <div class="bg-gradient-to-r from-blue-600 to-orange-500 p-1 rounded-full inline-block mb-6">
+                            <div class="bg-white p-4 rounded-full">
+                                <i class="fas fa-lightbulb text-4xl text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-orange-500"></i>
+                            </div>
+                        </div>
+                        <h2 class="text-3xl font-bold text-gray-800 mb-4">Conclusion</h2>
+                        <div class="max-w-2xl mx-auto">
+                            <div class="bg-white p-6 rounded-lg shadow-sm mb-6">
+                                <h3 class="text-xl font-semibold text-blue-600 mb-3">Java</h3>
+                                <p class="text-gray-700 mb-4">Java continue d'innover avec un rythme de release rapide (6 mois), en se concentrant sur la performance, la simplicité et les applications cloud-native.</p>
+                                <div class="bg-blue-50 px-4 py-2 rounded-full inline-block">
+                                    <span class="text-blue-700 font-medium">Java 21 (LTS) sortira en septembre 2023</span>
+                                </div>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg shadow-sm">
+                                <h3 class="text-xl font-semibold text-orange-600 mb-3">Oracle</h3>
+                                <p class="text-gray-700 mb-4">Oracle Database 23c et OCI offrent une plateforme puissante pour les applications d'entreprise, avec des innovations majeures en termes de flexibilité de données.</p>
+                                <div class="bg-orange-50 px-4 py-2 rounded-full inline-block">
+                                    <span class="text-orange-700 font-medium">Convergence entre SQL, JSON et Blockchain</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Controls -->
+            <div class="bg-gray-50 px-6 py-4 flex justify-between items-center border-t border-gray-200">
+                <button id="prevBtn" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 transition">
+                    <i class="fas fa-arrow-left mr-2"></i>Précédent
+                </button>
+                <div class="flex space-x-2">
+                    <span class="slide-indicator w-3 h-3 rounded-full bg-blue-400 cursor-pointer" data-slide="1"></span>
+                    <span class="slide-indicator w-3 h-3 rounded-full bg-gray-300 cursor-pointer" data-slide="2"></span>
+                    <span class="slide-indicator w-3 h-3 rounded-full bg-gray-300 cursor-pointer" data-slide="3"></span>
+                    <span class="slide-indicator w-3 h-3 rounded-full bg-gray-300 cursor-pointer" data-slide="4"></span>
+                    <span class="slide-indicator w-3 h-3 rounded-full bg-gray-300 cursor-pointer" data-slide="5"></span>
+                    <span class="slide-indicator w-3 h-3 rounded-full bg-gray-300 cursor-pointer" data-slide="6"></span>
+                </div>
+                <button id="nextBtn" class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition">
+                    Suivant<i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center text-gray-500 text-sm mt-8">
+            <p>Veille technologique réalisée en juillet 2023 - Sources : Oracle Blog, InfoQ, Java Magazine</p>
+            <div class="flex justify-center space-x-4 mt-2">
+                <a href="#" class="text-blue-500 hover:text-blue-700"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="text-blue-800 hover:text-blue-900"><i class="fab fa-linkedin"></i></a>
+                <a href="#" class="text-gray-700 hover:text-gray-900"><i class="fab fa-github"></i></a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.slide');
+            const indicators = document.querySelectorAll('.slide-indicator');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const progressBar = document.getElementById('progressBar');
+            
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+            
+            // Initialize first slide
+            showSlide(currentSlide);
+            
+            // Next button click handler
+            nextBtn.addEventListener('click', function() {
+                if (currentSlide < totalSlides - 1) {
+                    currentSlide++;
+                    showSlide(currentSlide);
+                }
+            });
+            
+            // Previous button click handler
+            prevBtn.addEventListener('click', function() {
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    showSlide(currentSlide);
+                }
+            });
+            
+            // Indicator click handler
+            indicators.forEach(indicator => {
+                indicator.addEventListener('click', function() {
+                    const slideIndex = parseInt(this.getAttribute('data-slide')) - 1;
+                    currentSlide = slideIndex;
+                    showSlide(currentSlide);
+                });
+            });
+            
+            // Keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowRight') {
+                    if (currentSlide < totalSlides - 1) {
+                        currentSlide++;
+                        showSlide(currentSlide);
+                    }
+                } else if (e.key === 'ArrowLeft') {
+                    if (currentSlide > 0) {
+                        currentSlide--;
+                        showSlide(currentSlide);
+                    }
+                }
+            });
+            
+            // Show slide function
+            function showSlide(index) {
+                // Hide all slides
+                slides.forEach(slide => {
+                    slide.classList.remove('active');
+                });
+                
+                // Show current slide
+                slides[index].classList.add('active');
+                
+                // Update indicators
+                indicators.forEach((indicator, i) => {
+                    if (i === index) {
+                        indicator.classList.remove('bg-gray-300');
+                        indicator.classList.add('bg-blue-400');
+                    } else {
+                        indicator.classList.remove('bg-blue-400');
+                        indicator.classList.add('bg-gray-300');
+                    }
+                });
+                
+                // Update progress bar
+                const progress = ((index + 1) / totalSlides) * 100;
+                progressBar.style.width = `${progress}%`;
+                
+                // Update button states
+                prevBtn.disabled = index === 0;
+                nextBtn.disabled = index === totalSlides - 1;
+            }
+        });
+    </script>
+</body>
+</html>

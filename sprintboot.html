@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veille Technologique Spring Boot 2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        .slide {
+            min-height: 100vh;
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .bullet-point {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        .bullet-point i {
+            margin-right: 1rem;
+            margin-top: 0.2rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+    <!-- Navigation -->
+    <nav class="fixed bottom-8 right-8 z-50 flex space-x-2">
+        <button onclick="prevSlide()" class="p-3 bg-blue-600 text-white rounded-full shadow-lg hover:bg-blue-700 transition">
+            <i data-feather="chevron-left"></i>
+        </button>
+        <button onclick="nextSlide()" class="p-3 bg-blue-600 text-white rounded-full shadow-lg hover:bg-blue-700 transition">
+            <i data-feather="chevron-right"></i>
+        </button>
+    </nav>
+
+    <!-- Slide 1: Cover -->
+    <div id="slide1" class="slide bg-gradient-to-br from-blue-900 to-blue-600 text-white">
+        <div class="max-w-4xl mx-auto text-center" data-aos="fade-up">
+            <h1 class="text-5xl font-bold mb-6">Veille Technologique 2025</h1>
+            <h2 class="text-4xl font-semibold mb-8">Spring Boot: L'avenir du développement Java</h2>
+            <div class="flex justify-center">
+                <div class="w-32 h-1 bg-blue-300"></div>
+            </div>
+            <p class="mt-8 text-xl">Présenté par [Votre Nom]</p>
+            <p class="text-blue-200">Janvier 2025</p>
+        </div>
+    </div>
+
+    <!-- Slide 2: Introduction -->
+    <div id="slide2" class="slide bg-white hidden">
+        <div class="max-w-4xl mx-auto" data-aos="fade-up">
+            <h2 class="text-3xl font-bold text-blue-800 mb-8">Introduction</h2>
+            <div class="space-y-4 text-gray-700 text-lg">
+                <div class="bullet-point">
+                    <i data-feather="zap" class="text-blue-600"></i>
+                    <p>Spring Boot continue de dominer l'écosystème Java en 2025</p>
+                </div>
+                <div class="bullet-point">
+                    <i data-feather="trending-up" class="text-blue-600"></i>
+                    <p>Adoption croissante dans les entreprises et les startups</p>
+                </div>
+                <div class="bullet-point">
+                    <i data-feather="code" class="text-blue-600"></i>
+                    <p>Évolution majeure avec Spring Boot 4.0 attendue en 2025</p>
+                </div>
+                <div class="bullet-point">
+                    <i data-feather="cloud" class="text-blue-600"></i>
+                    <p>Intégration renforcée avec les technologies cloud natives</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Tendances 2025 -->
+    <div id="slide3" class="slide bg-gray-50 hidden">
+        <div class="max-w-4xl mx-auto" data-aos="fade-up">
+            <h2 class="text-3xl font-bold text-blue-800 mb-8">Tendances Clés pour 2025</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="p-3 bg-blue-100 rounded-full mr-4">
+                            <i data-feather="cpu" class="text-blue-600"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Native Compilation</h3>
+                    </div>
+                    <p class="text-gray-600">Support amélioré pour GraalVM et compilation native, réduisant les temps de démarrage et la consommation mémoire.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="p-3 bg-green-100 rounded-full mr-4">
+                            <i data-feather="server" class="text-green-600"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Serverless First</h3>
+                    </div>
+                    <p class="text-gray-600">Optimisation pour les architectures serverless avec support des fonctions AWS Lambda, Azure Functions et Google Cloud Functions.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="p-3 bg-purple-100 rounded-full mr-4">
+                            <i data-feather="database" class="text-purple-600"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Reactive Databases</h3>
+                    </div>
+                    <p class="text-gray-600">Intégration approfondie avec les bases de données réactives comme R2DBC et support amélioré pour MongoDB Reactive.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="p-3 bg-yellow-100 rounded-full mr-4">
+                            <i data-feather="lock" class="text-yellow-600"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Security by Default</h3>
+                    </div>
+                    <p class="text-gray-600">Configurations de sécurité renforcées par défaut avec support des dernières normes OAuth 3.0 et OpenID Connect 2.0.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: Spring Boot 4.0 -->
+    <div id="slide4" class="slide bg-gradient-to-br from-indigo-900 to-purple-800 text-white hidden">
+        <div class="max-w-4xl mx-auto" data-aos="fade-up">
+            <h2 class="text-3xl font-bold mb-8">Spring Boot 4.0 - Les nouveautés</h2>
+            <div class="grid gap-6 mb-8">
+                <div class="p-6 bg-white bg-opacity-10 rounded-xl backdrop-blur-sm">
+                    <h3 class="text-xl font-semibold mb-2">Support de Java 21 LTS</h3>
+                    <p>Optimisation pour les fonctionnalités de Java 21 comme les virtual threads et les patterns matching avancés.</p>
+                </div>
+                <div class="p-6 bg-white bg-opacity-10 rounded-xl backdrop-blur-sm">
+                    <h3 class="text-xl font-semibold mb-2">Kubernetes Native</h3>
+                    <p>Intégration native avec Kubernetes via le Spring Cloud Kubernetes 3.0 et support amélioré des Custom Resources.</p>
+                </div>
+                <div class="p-6 bg-white bg-opacity-10 rounded-xl backdrop-blur-sm">
+                    <h3 class="text-xl font-semibold mb-2">AI Integration</h3>
+                    <p>Nouveaux starters pour intégrer facilement des modèles d'IA comme GPT-4 et des vector databases.</p>
+                </div>
+            </div>
+            <div class="bg-white text-blue-900 p-4 rounded-lg inline-block">
+                <p class="font-bold">Sortie prévue: Q3 2025</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Cas d'utilisation -->
+    <div id="slide5" class="slide bg-white hidden">
+        <div class="max-w-4xl mx-auto" data-aos="fade-up">
+            <h2 class="text-3xl font-bold text-blue-800 mb-8">Cas d'utilisation en 2025</h2>
+            <div class="flex flex-col space-y-6">
+                <div class="flex items-start">
+                    <div class="bg-blue-100 p-3 rounded-full mr-4">
+                        <i data-feather="shopping-cart" class="text-blue-600"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2">E-commerce à grande échelle</h3>
+                        <p class="text-gray-600">Architectures hybrides combinant Spring Boot et des fonctions serverless pour gérer les pics de charge.</p>
+                    </div>
+                </div>
+                <div class="flex items-start">
+                    <div class="bg-green-100 p-3 rounded-full mr-4">
+                        <i data-feather="activity" class="text-green-600"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2">IoT et Edge Computing</h3>
+                        <p class="text-gray-600">Déploiement de microservices légers sur des devices edge avec Spring Boot Native.</p>
+                    </div>
+                </div>
+                <div class="flex items-start">
+                    <div class="bg-purple-100 p-3 rounded-full mr-4">
+                        <i data-feather="dollar-sign" class="text-purple-600"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2">FinTech et Open Banking</h3>
+                        <p class="text-gray-600">Solutions sécurisées pour les API bancaires avec Spring Security OAuth3 et Reactive.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Conclusion -->
+    <div id="slide6" class="slide bg-gradient-to-br from-blue-800 to-blue-600 text-white hidden">
+        <div class="max-w-4xl mx-auto text-center" data-aos="fade-up">
+            <h2 class="text-3xl font-bold mb-8">Conclusion</h2>
+            <div class="space-y-6 text-lg mb-10">
+                <p>Spring Boot reste le framework de référence pour le développement Java en 2025</p>
+                <p>Évolution vers des architectures cloud natives et serverless</p>
+                <p>Innovations majeures avec Spring Boot 4.0</p>
+                <p>Adoption croissante dans de nouveaux domaines comme l'IA et l'Edge Computing</p>
+            </div>
+            <div class="bg-white text-blue-900 px-6 py-3 rounded-full inline-block">
+                <p class="font-bold">Spring Boot - La plateforme Java du futur</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: Questions -->
+    <div id="slide7" class="slide bg-white hidden">
+        <div class="max-w-4xl mx-auto text-center" data-aos="fade-up">
+            <h2 class="text-3xl font-bold text-blue-800 mb-8">Questions ?</h2>
+            <div class="flex justify-center space-x-4">
+                <div class="p-4 bg-blue-100 rounded-full">
+                    <i data-feather="mail" class="text-blue-600 w-8 h-8"></i>
+                </div>
+                <div class="p-4 bg-green-100 rounded-full">
+                    <i data-feather="twitter" class="text-blue-400 w-8 h-8"></i>
+                </div>
+                <div class="p-4 bg-purple-100 rounded-full">
+                    <i data-feather="linkedin" class="text-blue-700 w-8 h-8"></i>
+                </div>
+            </div>
+            <p class="mt-8 text-gray-600">Contact: votre@email.com</p>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 7;
+
+        function showSlide(n) {
+            // Hide all slides
+            document.querySelectorAll('.slide').forEach(slide => {
+                slide.classList.add('hidden');
+            });
+            
+            // Show current slide
+            document.getElementById(`slide${n}`).classList.remove('hidden');
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        }
+
+        // Initialize first slide
+        document.addEventListener('DOMContentLoaded', () => {
+            showSlide(1);
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out'
+            });
+            feather.replace();
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+    </script>
+</body>
+</html>

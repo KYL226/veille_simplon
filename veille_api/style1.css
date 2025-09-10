@@ -1,0 +1,44 @@
+
+*{
+	margin : 0;
+	padding : 0;
+	box-sizing : border-box;
+}
+body{
+    text-align: center;
+    font-size: 1.2rem;
+}
+
+
+header {
+    background-color: #458f49;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+p { 
+    width : 75%;
+    margin : auto;
+    padding: 15px;
+    line-height: 1.6;
+}
+header img{
+    width : 100px;
+    height : 75px;
+}
+h2,h3{
+    color: darkgreen;
+}
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color:#458f49;
+    color: white;
+}
+#conclu{
+    padding: 15px;
+
+}
+section{
+    padding: 15px;
+}
